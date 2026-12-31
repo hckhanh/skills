@@ -1,6 +1,6 @@
 # Desktop interaction
 
-Follow project setup, including any temporary CLI. Once per version and platform, consult `agent-desktop skills get desktop` and `agent-desktop skills get platform` for setup, input and recovery. Use local `--help` for missing guidance. Verify permissions with `agent-desktop status`. Recheck ambiguous sandbox denials in a permitted desktop session before requesting permission changes.
+Follow project setup under the same execution safeguards. These also cover temporary CLIs, even for help or status checks. Once per version and platform, consult `agent-desktop skills get desktop` and `agent-desktop skills get platform` for setup, input and recovery. Use local `--help` for missing guidance. Verify permissions with `agent-desktop status`. Recheck ambiguous sandbox denials in a permitted desktop session that preserves the required isolation before requesting permission changes.
 
 Keep discovery visual even when the guides prefer semantic actions. Use `--headed` only with explicit foreground authorization, never to recover from a headless refusal. Check the reported mechanism. `physical_synthetic` indicates OS input. Treat `semantic_api` as assisted.
 
