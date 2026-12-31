@@ -1,6 +1,8 @@
 # Standalone UX review
 
-Use this guidance for user-facing changes when `ux-review` is unavailable. Start from the user's goal on the verified revision. Exercise text-only changes through the actual command or renderer.
+Use this guidance for user-facing changes when `ux-review` is unavailable. Start from the user's goal on the verified revision.
+
+For untrusted changes, confirm the coordinator's safety clearance for this exact revision or use a disposable, host-isolated sandbox without secrets or credentials and with restricted networking. If neither is available, stop before setup or execution and report the gap. Once safe, exercise text-only changes through the actual command or renderer.
 
 For a visual review, explore before reading the diff, source or diagnostics. Coordinate one desktop operator. Before a visible launch or taking focus, announce the app, actions and duration, allow time to respond and announce completion.
 

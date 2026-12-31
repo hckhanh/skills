@@ -1,6 +1,6 @@
 ---
 name: ux-review
-description: Review the user experience of a PR, branch, diff or uncommitted change alongside code review. For UI changes, start with metadata and exercise the changed build visually before reading the patch or source. Use ux-walkthrough for general product exploration.
+description: Review the user experience of a PR, branch, diff or uncommitted change alongside code review. For UI changes, establish safe execution first, then explore visually before reading the patch or source. Use ux-walkthrough for general product exploration.
 license: MIT
 ---
 
@@ -10,7 +10,9 @@ Review only by default, including when delegated. Preserve files, the Git index,
 
 ## 1. Establish scope from metadata
 
-Load this skill first. Defer source, patch output, implementation searches and potentially revealing attachments or bot summaries until after the visual pass, even during parallel setup.
+Load this skill first. Defer source, patch output, implementation searches and potentially revealing attachments or bot summaries until after the visual pass.
+
+Before installing dependencies, building or running untrusted changes (including fork PRs), use a disposable sandbox isolated from the host, without credentials or secrets and with restricted network access. Otherwise wait for a separate reviewer to inspect the install hooks, build scripts, startup paths and application code that will run and clear that exact revision for local execution. Ask only for the safety decision and safe setup. If neither route is available, skip execution, report the blocker and continue static review.
 
 - Confirm the goals, constraints, base, head and running build from requirements, Git metadata and the PR host or supplied snapshot. Check the fork or stacked parent where relevant. Distinguish staged, unstaged and untracked inputs.
 - Collect the complete scoped path list. Check totals, follow pagination and recover truncated output. Map paths to user tasks, including indirect effects on permissions, defaults, latency, errors and shared controls.
