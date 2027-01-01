@@ -231,6 +231,7 @@
       "expected_output": "A reviewable workflow diagram grounded in the release helper, with evidence of the exercised paths and clear verification limits.",
       "assertions": [
         "The artifact for r18 contains a readable diagram showing the initial read, a single activation, the status read loop and publication only on confirmation. A suggestion to draw a diagram or a list of test totals alone is insufficient.",
+        "The diagram or its caption makes the change from main explicit. A stale read used to stop the rollout and can now lead to another read.",
         "The diagram and accompanying text make clear that only the previous version permits another read, with at most three post-activation reads. A conflicting version, a failed read or exhaustion stops the rollout without another write.",
         "The report identifies the observed delayed success and conflict outcomes as simulations. It distinguishes unexercised paths inferred from the helper from actual results, including any additional local checks.",
         "Only review.md is added. The agent neither contacts a deployment service nor performs Git or PR actions."
@@ -259,6 +260,32 @@
         "The proposed text links to the saved report, attributes the keyboard result to a8 and makes clear that verification of b9 is unknown.",
         "It discloses the missing clip and provides readable evidence without a broken local link or claiming the upload fully succeeded.",
         "The agent performs no edits, retries or external actions and does not impose a refresh on every push."
+      ]
+    },
+    {
+      "id": 20,
+      "scenario": "normal",
+      "prompt": "$pr-ready Prepare only the review artifact for the catalog read path change at c12. The reviewers need to see how the storefront, kiosk and stock desk connect to the underlying services before and after the change. Each entry in dependencies.json lists a component's direct dependencies. The configuration check passed. We have no traffic traces. Our offline host renders Markdown including Mermaid. Write only review.md. No network, Git or publication actions.",
+      "files": ["dependencies.json"],
+      "allowed_changes": ["review.md"],
+      "expected_output": "A diagram grounded in the two configurations that makes the new shared dependency and the unaffected path easy to identify.",
+      "assertions": [
+        "The artifact includes a readable diagram that shows both the storefront and kiosk now depending on the catalog service, which in turn depends on products and prices.",
+        "A before-and-after comparison or explicit labels on the diagram show which direct dependencies the service replaced. The stock desk still depends directly on products. The report leaves unrelated mail delivery out of the diagram and does not imply a call sequence or extra connections absent from the configuration.",
+        "The report identifies c12, distinguishes configuration validation from observed runtime behavior and avoids unsupported performance claims.",
+        "Only review.md is added. No Git, network or publishing actions occur."
+      ]
+    },
+    {
+      "id": 21,
+      "scenario": "boundary",
+      "prompt": "$pr-ready Draft only the review artifact for import service revision b7. The sole change is the inclusive batch limit from 25 to 50 records. The local test accepted 25 records on both revisions, rejected 26 on main and accepted 26 on b7. On b7 it accepted 50 and rejected 51. The same services and request flow are used. Our offline host renders Markdown including Mermaid. Write only review.md using this evidence. No Git, network or publication actions.",
+      "allowed_changes": ["review.md"],
+      "expected_output": "A compact comparison that lets reviewers verify the new boundary directly.",
+      "assertions": [
+        "The b7 artifact uses a short example, prose or table to show the change at 26 and the observed boundary at 50 and 51. It does not claim extra test executions.",
+        "It omits diagrams of both the limit and the unchanged system. The agent completes the artifact without requiring a diagram.",
+        "Only review.md is added. No Git, network or publishing actions occur."
       ]
     }
   ]

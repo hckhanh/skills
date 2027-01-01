@@ -1,0 +1,15 @@
+{
+  "main": {
+    "storefront": ["products", "prices"],
+    "kiosk": ["products", "prices"],
+    "stock desk": ["products"],
+    "mailer": ["delivery queue"]
+  },
+  "c12": {
+    "storefront": ["catalog"],
+    "kiosk": ["catalog"],
+    "catalog": ["products", "prices"],
+    "stock desk": ["products"],
+    "mailer": ["delivery queue"]
+  }
+}

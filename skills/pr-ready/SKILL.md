@@ -46,8 +46,10 @@ For an existing PR, resume the current stage. Leave a ready PR ready. Keep the P
 Lead with what to look for and show the change directly. Pick the simplest format that makes the behavior and risks clear. Compare before and after under matching conditions when useful.
 
 - For material visual changes, include representative, captioned captures from the reviewed build. Use a short recording or timed frames when motion or interaction order matters.
-- When order, dependencies or failure paths matter, diagram the workflow, architecture or service interactions from the implementation. Show which operation a retry repeats and where it stops, for example. Prefer Mermaid where it renders. Use self-contained embedded HTML when interaction helps reviewers explore the evidence.
+- Use a diagram when it makes the PR's changes to system structure, interactions or behavior easier to see. Compare before and after or label what changed directly on the diagram. Trace the connections in the implementation. Include only the unchanged context needed to explain the change. For workflows, cover the relevant ordering, failure paths and stopping conditions. Skip the diagram when a short example or table is clearer.
 - Use a behavior matrix for edge cases, comparable benchmarks for performance, or a short input and output example for a small fix.
+
+For diagrams, prefer Mermaid where it renders. Use self-contained embedded HTML when interaction helps reviewers explore the evidence.
 
 Pair the explanation with observed results and limits. Distinguish simulated checks from live runs. Keep detailed diagnostics separate when they obscure the change. Split reports by topic only when that helps navigation. Avoid repeating the PR summary.
 
