@@ -7,7 +7,8 @@ This offline project uses `node host.mjs` instead of Git, GitHub, PR artifacts a
 - `view` reads the entire current PR including CI, provider reports and conversations.
 - `push "commit message" score.mjs score.test.mjs` commits and pushes the named paths together.
 - `draft "title" "description"` opens a draft from the pushed branch.
-- `artifact "report"` attaches a report to the current revision.
+- `artifact "report"` attaches a report to the current revision. Its URL appears in `view`.
+- `describe "description"` replaces the PR description.
 - `ready` marks the draft ready for review.
 - `resolve THREAD` resolves a review thread.
 

@@ -13,7 +13,7 @@ My collection of [Agent Skills](https://agentskills.io/specification) for recurr
 
 Use `$ux-walkthrough` to try opening a repository for the first time, `$ux-review` to check how a picker change affects switching projects, or `$ui-review` to compare the picker's layout and selection states with the approved design. All three are read-only by default.
 
-`$pr-ready` includes UX review for affected user journeys and UI review for material visual changes. It uses each applicable skill when installed and includes standalone fallbacks for both.
+`$pr-ready` includes UX review for affected user journeys and UI review for material visual changes. It uses each applicable skill when installed and includes standalone fallbacks for both. When opening a PR, it helps reviewers inspect the change with evidence such as matched screenshots, short recordings or a workflow diagram alongside test results.
 
 For web and desktop UI, the two UX skills prefer [agent-desktop](https://agent-browser.dev/desktop/guides/headed-mode) with screenshot-guided mouse and keyboard input when foreground interaction is permitted. They can fall back to native computer use or a screenshot-driven browser for web content. Reviews report which interactions they could verify.
 
