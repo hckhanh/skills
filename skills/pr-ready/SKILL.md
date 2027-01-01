@@ -37,9 +37,23 @@ Commit only the intended changes using project conventions. Check the complete o
 
 Immediately before each push, readiness transition or thread resolution, refresh the relevant remote state. Check the target, base and head, draft state, and the checks or conversation supporting that action. If another push, review or edit invalidates the evidence, reconcile it and repeat the affected review first. Recheck remote state after any ambiguous write before retrying.
 
-For a new PR, open a draft against the intended base. Match the title to the commit convention for squash merging. Describe the change, verification and remaining risks. At creation, use `gh-pr-artifact` when available to attach a concise review or test report tied to the commit. Verify it was saved. If unavailable, include the evidence in the PR body and disclose the missing artifact. Keep the PR description accurate without requiring artifact refreshes on every push.
+For a new PR, open a draft against the intended base. Match the title to the commit convention for squash merging. Describe the change, verification and remaining risks. At creation, use `gh-pr-artifact` when available to attach concise review evidence tied to the tested commit. If unavailable, include the evidence in the PR body and disclose the missing artifact.
 
-For an existing PR, resume the current stage. Leave a ready PR ready.
+For an existing PR, resume the current stage. Leave a ready PR ready. Keep the PR description accurate without requiring artifact refreshes on every push.
+
+### Help reviewers inspect the change
+
+Lead with what to look for and show the change directly. Pick the simplest format that makes the behavior and risks clear. Compare before and after under matching conditions when useful.
+
+- For material visual changes, include representative, captioned captures from the reviewed build. Use a short recording or timed frames when motion or interaction order matters.
+- Use a diagram when it makes the PR's changes to system structure, interactions or behavior easier to see. Compare before and after or label what changed directly on the diagram. Trace the connections in the implementation. Include only the unchanged context needed to explain the change. For workflows, cover the relevant ordering, failure paths and stopping conditions. Skip the diagram when a short example or table is clearer.
+- Use a behavior matrix for edge cases, comparable benchmarks for performance, or a short input and output example for a small fix.
+
+For diagrams, prefer Mermaid where it renders. Use self-contained embedded HTML when interaction helps reviewers explore the evidence.
+
+Pair the explanation with observed results and limits. Distinguish simulated checks from live runs. Keep detailed diagnostics separate when they obscure the change. Split reports by topic only when that helps navigation. Avoid repeating the PR summary.
+
+Inspect content and attachments for sensitive data before sharing. Use Markdown for local media and attach each file explicitly. Read back each report to verify its content, commit and attachment links, including after a partial upload. Link the saved reports from the PR description with the tested revision. If evidence is missing, unsafe to share or fails to render, provide a safe, readable alternative and disclose the gap. An illustration cannot close a missing check.
 
 ## Follow both CI stages
 
