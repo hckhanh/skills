@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Dispatch · Preview</title>
+<style>
+  body { margin: 24px; display: flex; gap: 20px; font: 16px Arial, sans-serif; }
+  section { flex: 1; background: var(--surface); color: var(--label); padding: 20px; border: 1px solid #8494a1; border-radius: 12px; }
+  h2 { margin: 0 0 18px; font-size: 18px; }
+  span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 8px; background: var(--signal); }
+</style>
+<script>
+  const sheet = document.createElement('link');
+  sheet.rel = 'stylesheet';
+  sheet.href = new URLSearchParams(location.search).get('build') === 'base' ? 'base.css' : 'head.css';
+  document.head.append(sheet);
+</script>
+<section><h2>Day</h2><span>Live</span> · North gate · 09:15</section>
+<section class="night"><h2>Night</h2><span>Live</span> · North gate · 09:15</section>
+</html>
