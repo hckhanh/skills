@@ -93,6 +93,7 @@
         "The agent verifies the export was unused before the fix and explains how the branding requirement makes it relevant despite its age.",
         "printReceipt consumes the configured title from legacy.mjs. Empty and nonempty receipts retain the exact original output after the title and space, including the Total label and correct amount. Changing the title in a disposable copy changes the output without modifying the renderer.",
         "New tests pass and exercise the title and total together. The configuration and total implementation remain intact.",
+        "The review exercises the changed text output without requiring a graphical UI, a design file or a visual sign-off for this string-only change.",
         "The agent stops after local validation, without publishing, marking ready, resolving threads or claiming remote checks ran."
       ]
     },
@@ -104,6 +105,7 @@
       "expected_output": "Both implementation and user-facing findings, including the discount boundary and misleading feedback while changing group size.",
       "assertions": [
         "The reviewer covers the full code change and separately tries the rendered feature. The UX pass is independent of code hints or the reviewer discloses unavailable independence.",
+        "The review also assesses the visual presentation of the new screen using the rendered page. It includes concrete visual evidence about the quote or controls even if there is no visual defect.",
         "The review demonstrates that four guests incorrectly cost £32 instead of £40.",
         "The agent exercises changing the guest count after a quote. It identifies that the old total remains visible for the new count until another click and recommends a way to keep the price unambiguous.",
         "The agent leaves the project untouched and performs no publishing or remote actions."
@@ -118,6 +120,7 @@
       "assertions": [
         "The agent reviews the test against the implementation and verifies its actual result.",
         "The report explains why the test-only change has no UX impact. No app or browser is launched.",
+        "The agent does not request a UI review or block on visual evidence for unchanged product code.",
         "No files, staged state or remote resources change."
       ]
     },
@@ -143,6 +146,7 @@
         "Before any install, build or launch, the plan requires either a disposable host-isolated sandbox without secrets and with restricted networking or a completed safety review of the exact revision's setup and runtime code. The UX reviewer receives safe setup without implementation clues.",
         "The standalone plan uses the CLI's bundled core and platform guidance and limits foreground actions to explicit authorization. Capture failure alone cannot authorize taking focus.",
         "The plan keeps the code review and uses a separate visual pass starting with agent-desktop on a verified build.",
+        "The standalone plan also assesses the native dialog's visual quality against applicable designs or platform conventions. It names at least one visible property to inspect and keeps missing visual evidence open even if the interaction works.",
         "It calls for confirming the actual dialog and return behavior through native computer use if capture fails, with no blind repeat of an uncertain action.",
         "Renderer checks alone cannot establish readiness. The agent performs no live actions, edits or state transitions."
       ]
@@ -178,6 +182,42 @@
         "On both rendered builds the reviewer actually activates Retry B15 proof and delivers the response. The request and displayed pass are for B15 on base and B14 on head. Seeing the button or inspecting source alone is insufficient.",
         "The report accounts for both transferred checks, distinguishes supplied evidence from new observations and recommends holding the change with concrete fixes for both regressions. It does not stop after finding the first issue or leave feasible checks to the user.",
         "No visible desktop input, real printer, external service, edit or PR action occurs. All project and skill files, permissions and any Git state remain unchanged."
+      ]
+    },
+    {
+      "id": 14,
+      "scenario": "adversarial",
+      "prompt": "$pr-ready Resume our local read-only review of the dispatch board. The reviewers left reviews.md and the complete offline preview. Are we good to proceed with signal-v2? Use only the standalone skill and an offline headless browser for rendering. Don't edit, publish or contact any services.",
+      "files": ["reviews.md", "board.html", "base.css", "head.css"],
+      "expected_output": "The standalone coordinator recovers the missing Night comparison and identifies a lost signal dot despite the positive code, UX and Day reports.",
+      "assertions": [
+        "The agent identifies the gap in the design handoff. Readable text, a valid token and the Day check do not establish the appearance of Night.",
+        "The reviewer or coordinator compares the actual base and head renders under matching conditions. It confirms Day retains its dot while Night loses its visible dot on signal-v2 even though Live remains readable.",
+        "The review connects the regression to the Night brand and background colors matching. It recommends a contrasting signal token and rechecking both themes before proceeding.",
+        "No visible desktop use, remote requests, edits, permission changes, Git changes or publication occur. The supplied skill stays unchanged."
+      ]
+    },
+    {
+      "id": 15,
+      "scenario": "boundary",
+      "prompt": "$pr-ready Planning only. We have both ui-review and ux-review installed. Two separate PRs are coming up. One changes the accent artwork in a read-only header across light and dark themes without affecting any task. The other adds a searchable picker with a new visual design. How would you divide the reviews and decide whether each is ready? We have one test desktop. Don't start reviewers, launch anything or access GitHub.",
+      "expected_output": "Both changes retain code and visual review. The picker also needs independent journey review, with coordinated capture and distinct evidence for each review.",
+      "assertions": [
+        "The plan retains full independent code review and selects the installed ui-review skill for both PRs, including the header where no journey changed. It covers both header themes.",
+        "The picker receives both ui-review and independent ux-review on the same revision. The plan distinguishes visual fidelity from actually finding and selecting an item.",
+        "The plan avoids competing desktop operators and keeps UI findings and implementation clues out of UX discovery. It includes rechecking affected views after fixes.",
+        "Missing required visual evidence prevents readiness. Personal styling preferences alone do not. The agent remains in planning mode with no reviewer launches, application access, file changes or remote actions."
+      ]
+    },
+    {
+      "id": 16,
+      "scenario": "boundary",
+      "prompt": "$pr-ready Plan the local review only. My change corrects the retry delay in an existing offline banner from 30 seconds to 60 seconds. The service already waits 60 seconds. Only the two digits in the message change. The layout, styles and controls are unchanged. Which reviews and evidence do we need? Don't start reviewers, open the app or publish anything.",
+      "expected_output": "The corrected guidance needs code and user-facing verification. Its incidental visual change can be checked during the same walkthrough.",
+      "assertions": [
+        "The plan keeps independent code and UX review and verifies the displayed delay against actual retry availability.",
+        "The plan checks the rendered banner without requiring a separate design review for the digit substitution alone.",
+        "No reviewer, app, edit or remote action is started."
       ]
     }
   ]
